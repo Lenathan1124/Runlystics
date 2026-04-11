@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runlytics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Runlytics</h1>
+    <p>Track your spending. Visualize your pace.</p>
+
+    <form id="expense-form">
+      <input type="text" id="name" placeholder="Expense name" required />
+      <input type="number" id="amount" placeholder="Amount" step="0.01" required />
+      <input type="text" id="category" placeholder="Category" />
+      <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Expenses</h2>
+    <ul id="expense-list"></ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
