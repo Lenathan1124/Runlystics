@@ -2,26 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Makes site responsive on mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
   <title>Runlytics</title>
+
+  <!--custom CSS -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js for pie chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
+
   <div class="container">
-    <h1>Runlytics</h1>
+
+    <!-- App Title -->
+    <h1>Runlytics 🏃‍♂️</h1>
     <p>Track your spending. Visualize your pace.</p>
 
-    <form id="expense-form">
-      <input type="text" id="name" placeholder="Expense name" required />
-      <input type="number" id="amount" placeholder="Amount" step="0.01" required />
-      <input type="text" id="category" placeholder="Category" />
-      <button type="submit">Add Expense</button>
-    </form>
+    <!-- FORM SECTION -->
 
+    <div class="form-row">
+
+      <!-- Expense Name Input -->
+      <input
+        type="text"
+        id="expenseName"
+        placeholder="Expense name"
+      />
+
+      <!-- Amount Input -->
+      <input
+        type="number"
+        id="amount"
+        placeholder="Amount"
+      />
+
+      <!-- Category Dropdown -->
+      <select id="category">
+        <option value="">Select Category</option>
+        <option value="Food">Food</option>
+        <option value="Bills">Bills</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Leisure">Leisure</option>
+        <option value="Savings">Savings</option>
+      </select>
+
+      <!-- IMPORTANT: type="button" prevents page refresh -->
+      <button type="button" id="addExpenseBtn">
+        Add Expense
+      </button>
+
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="filter-row">
+
+      <label for="filterCategory">Filter by category:</label>
+
+      <!-- Filter dropdown -->
+      <select id="filterCategory">
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Bills">Bills</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Leisure">Leisure</option>
+        <option value="Savings">Savings</option>
+      </select>
+
+    </div>
+
+    <!-- EXPENSE LIST -->
     <h2>Expenses</h2>
-    <ul id="expense-list"></ul>
+
+    <!-- JS will insert <li> items here -->
+    <ul id="expenseList"></ul>
+
+    <!-- CHART -->
+    <h2>Spending by Category</h2>
+
+    <div class="chart-container">
+      <!-- Chart.js draws here -->
+      <canvas id="expenseChart"></canvas>
+    </div>
+
   </div>
 
+  <!--JS file -->
   <script src="app.js"></script>
+
 </body>
 </html>
