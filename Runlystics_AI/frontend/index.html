@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Runlytics</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Runlytics 💸</h1>
+    <p>Track your spending. Let AI help categorize and analyze it.</p>
+
+    <div class="form-row">
+      <input
+        type="text"
+        id="expenseName"
+        placeholder="Expense name"
+      />
+
+      <input
+        type="number"
+        id="amount"
+        placeholder="Amount"
+      />
+
+      <select id="category">
+        <option value="">Select Category</option>
+        <option value="Food">Food</option>
+        <option value="Bills">Bills</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Leisure">Leisure</option>
+        <option value="Savings">Savings</option>
+      </select>
+
+      <button type="button" id="autoCategorizeBtn">
+        Auto Categorize
+      </button>
+
+      <button type="button" id="addExpenseBtn">
+        Add Expense
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <label for="filterCategory">Filter by category:</label>
+
+      <select id="filterCategory">
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Bills">Bills</option>
+        <option value="Transportation">Transportation</option>
+        <option value="Leisure">Leisure</option>
+        <option value="Savings">Savings</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <button type="button" id="analyzeBtn">Analyze Spending</button>
+    </div>
+
+    <div id="aiSummaryBox">
+      <h2>AI Spending Summary</h2>
+      <p id="aiTopCategory"><strong>Top Category:</strong> -</p>
+      <p id="aiSummary">Summary: -</p>
+      <p id="aiTip">Tip: -</p>
+    </div>
+
+    <h2 id="totalSpent">Total: $0.00</h2>
+
+    <h2>Expenses</h2>
+    <ul id="expenseList"></ul>
+
+    <h2>Spending by Category</h2>
+    <div class="chart-container">
+      <canvas id="expenseChart"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
